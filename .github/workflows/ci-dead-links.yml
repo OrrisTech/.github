@@ -34,7 +34,7 @@ jobs:
         working-directory: ${{ inputs.working_directory }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # Determine the target URL/path to scan
       - name: Determine scan target
@@ -59,7 +59,7 @@ jobs:
 
       - name: Setup Node.js
         if: steps.target.outputs.should_run == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node_version }}
 
@@ -92,7 +92,7 @@ jobs:
       # Post broken link results as a PR comment
       - name: Post results as PR comment
         if: steps.target.outputs.should_run == 'true' && steps.linkinator.outputs.has_broken_links == 'true' && github.event_name == 'pull_request'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
