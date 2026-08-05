@@ -92,7 +92,6 @@ jobs:
           set -e
           printf '%s\n' "$OUTPUT" > /tmp/react-doctor-output.txt
           echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
-          exit "$EXIT_CODE"
 
       - name: Post results as PR comment
         uses: actions/github-script@v9
