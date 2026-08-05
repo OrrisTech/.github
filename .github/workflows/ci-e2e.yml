@@ -27,7 +27,7 @@ jobs:
         working-directory: ${{ inputs.working_directory }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check for Playwright config
         id: check-pw
@@ -68,7 +68,7 @@ jobs:
 
       - name: Setup pnpm
         if: steps.check-pw.outputs.has_config == 'true' && steps.detect-pm.outputs.manager == 'pnpm'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: ${{ steps.detect-pm.outputs.pnpm_version }}
 
@@ -78,7 +78,7 @@ jobs:
 
       - name: Setup Node.js
         if: steps.check-pw.outputs.has_config == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node_version }}
 
@@ -101,7 +101,7 @@ jobs:
 
       - name: Upload Playwright report
         if: steps.check-pw.outputs.has_config == 'true' && always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: |

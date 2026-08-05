@@ -87,7 +87,7 @@ jobs:
       CI: "true"
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # If .env.example exists, load its keys as dummy env vars.
       # This catches project-specific vars not in the hardcoded list above.
@@ -166,7 +166,7 @@ jobs:
 
       - name: Setup pnpm
         if: steps.check-project.outputs.is_node == 'true' && steps.detect-pm.outputs.manager == 'pnpm'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: ${{ steps.detect-pm.outputs.pnpm_version }}
 
@@ -176,7 +176,7 @@ jobs:
 
       - name: Setup Node.js
         if: steps.check-project.outputs.is_node == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ inputs.node_version }}
 
@@ -220,7 +220,7 @@ jobs:
       # Upload build output for downstream jobs (e.g., e2e, lighthouse)
       - name: Upload build artifacts
         if: steps.detect-build.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-output
           path: |
